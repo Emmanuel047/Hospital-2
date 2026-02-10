@@ -1,0 +1,92 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Dashboard - HospitalCare{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="display-5 fw-bold mb-2">
+                            <i class="fas fa-heartbeat text-danger me-3"></i>
+                            Welcome back, {{ user.username }}!
+                        </h1>
+                        <p class="lead text-muted">Manage your hospital appointments and patient records</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <div class="btn-group">
+                            <a href="#" class="btn btn-primary btn-lg">
+                                <i class="fas fa-calendar-plus me-2"></i>New Appointment
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-users me-2"></i>Patients
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-calendar-check fa-3x text-info mb-3"></i>
+                    <h3 class="fw-bold">Upcoming Appointments</h3>
+                    <p class="text-muted">3 appointments this week</p>
+                    <a href="#" class="btn btn-outline-info">View Calendar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-user-injured fa-3x text-warning mb-3"></i>
+                    <h3 class="fw-bold">Total Patients</h3>
+                    <p class="text-muted">47 active patients</p>
+                    <a href="#" class="btn btn-outline-warning">View Patients</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                    <h3 class="fw-bold">Reports</h3>
+                    <p class="text-muted">Monthly statistics</p>
+                    <a href="#" class="btn btn-outline-success">Generate Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PATIENT SECTION -->
+    <div class="row mt-5">
+        <div class="col-12">
+            {% if patient %}
+                <div class="alert alert-success border-0 shadow-sm">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle fa-2x text-success me-3"></i>
+                        <div>
+                            <h5 class="mb-1">Patient Profile Complete</h5>
+                            <p class="mb-0"><strong>{{ patient.full_name }}</strong> - Ready for appointments</p>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="card shadow-lg border-0">
+                    <div class="card-body text-center p-5">
+                        <i class="fas fa-user-plus fa-4x text-primary mb-4"></i>
+                        <h3 class="fw-bold mb-3">Complete Your Patient Profile</h3>
+                        <p class="text-muted mb-4">Add your medical information to book appointments and access hospital services</p>
+                        <a href="{% url 'patient_profile' %}" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-edit me-2"></i>Complete Profile
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

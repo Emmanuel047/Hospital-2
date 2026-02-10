@@ -1,0 +1,110 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Patient Profile - HospitalCare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0"><i class="fas fa-user-injured me-2"></i>My Patient Profile</h3>
+            </div>
+            <div class="card-body p-5">
+                <!-- Profile Display (if exists) -->
+                {% if patient %}
+                <div class="row mb-5 p-4 bg-light rounded-3">
+                    <div class="col-md-8">
+                        <h4 class="fw-bold mb-2">{{ patient.full_name }}</h4>
+                        <div class="row text-muted">
+                            <div class="col-md-6">
+                                <p><i class="fas fa-phone me-2"></i>{{ patient.phone }}</p>
+                                <p><i class="fas fa-calendar me-2"></i>{{ patient.date_of_birth }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><i class="fas fa-tint me-2"></i>{{ patient.blood_group }}</p>
+                                <p><i class="fas fa-map-marker-alt me-2"></i>{{ patient.address|truncatewords:10 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="badge bg-success fs-6 px-3 py-2">Profile Complete</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Patient Form -->
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="full_name" name="full_name" 
+                                       value="{{ form.full_name.value|default:'' }}" placeholder="Full Name" required>
+                                <label for="full_name">Full Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="tel" class="form-control" id="phone" name="phone" 
+                                       value="{{ form.phone.value|default:'' }}" placeholder="Phone Number" required>
+                                <label for="phone">Phone Number</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" 
+                                       value="{{ form.date_of_birth.value|default:'' }}" placeholder="Date of Birth" required>
+                                <label for="date_of_birth">Date of Birth</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <select class="form-select" id="gender" name="gender" required>
+                                    <option value="" {% if not form.gender.value %}selected{% endif %}>Select Gender</option>
+                                    <option value="Male" {% if form.gender.value == 'Male' %}selected{% endif %}>Male</option>
+                                    <option value="Female" {% if form.gender.value == 'Female' %}selected{% endif %}>Female</option>
+                                    <option value="Other" {% if form.gender.value == 'Other' %}selected{% endif %}>Other</option>
+                                </select>
+                                <label for="gender">Gender</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <select class="form-select" id="blood_group" name="blood_group" required>
+                                    <option value="" {% if not form.blood_group.value %}selected{% endif %}>Select Blood Group</option>
+                                    <option value="A+" {% if form.blood_group.value == 'A+' %}selected{% endif %}>A+</option>
+                                    <option value="A-" {% if form.blood_group.value == 'A-' %}selected{% endif %}>A-</option>
+                                    <option value="B+" {% if form.blood_group.value == 'B+' %}selected{% endif %}>B+</option>
+                                    <option value="B-" {% if form.blood_group.value == 'B-' %}selected{% endif %}>B-</option>
+                                    <option value="AB+" {% if form.blood_group.value == 'AB+' %}selected{% endif %}>AB+</option>
+                                    <option value="AB-" {% if form.blood_group.value == 'AB-' %}selected{% endif %}>AB-</option>
+                                    <option value="O+" {% if form.blood_group.value == 'O+' %}selected{% endif %}>O+</option>
+                                    <option value="O-" {% if form.blood_group.value == 'O-' %}selected{% endif %}>O-</option>
+                                </select>
+                                <label for="blood_group">Blood Group</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="tel" class="form-control" id="emergency_contact" name="emergency_contact" 
+                                       value="{{ form.emergency_contact.value|default:'' }}" placeholder="Emergency Contact" required>
+                                <label for="emergency_contact">Emergency Contact</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea class="form-control" id="address" name="address" rows="4" 
+                                          placeholder="Home Address">{{ form.address.value|default:'' }}</textarea>
+                                <label for="address">Home Address</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-save me-2"></i>Save Patient Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
